@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trébol — Carrito de Compras</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="js/carrito.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="css/carrito.css">
+    <link rel="stylesheet" href="css/store.css">
+</head>
+<body data-sede="trebol" class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-light-surface-container border-b border-light-outline">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="tienda-trebol.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="8.5" r="4.5" fill="#4EA77D"></circle>
+          <circle cx="9" cy="15.5" r="4.5" fill="#4EA77D"></circle>
+          <circle cx="19" cy="15.5" r="4.5" fill="#4EA77D"></circle>
+          <path d="M14 15V24" stroke="#2F7A57" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trébol</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="flex items-center gap-gutter-lg">
+        <a href="tienda-trebol.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Tienda</a>
+        <a href="ropa-mujer.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Mujer</a>
+        <a href="ropa-hombre.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Hombre</a>
+        <a href="carrito.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Carrito</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ver favoritos" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">favorite</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mi cuenta" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">person</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Carrito activo" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline bg-light-surface-container text-light-on-surface transition-colors duration-state-change hover:border-emerald hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+          <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">2</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="carrito" class="max-w-6xl mx-auto w-full px-gutter-xl py-section">
+    <div class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-badge-bg text-on-badge-bg border border-emerald font-label text-label-sm">
+          <span data-design-text-token="label-sm">Sede Trébol · Pedido en curso</span>
+        </span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Productos en el Carrito</h1>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-gutter-xl items-start">
+      <!-- Lista de productos -->
+      <section id="cart-list" class="col-span-2 flex flex-col gap-gutter-md" aria-label="Artículos seleccionados">
+        <article class="flex items-center gap-gutter-lg bg-light-surface-container border border-light-outline rounded-md p-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgICKMcwck1yiHvAlGftcbf51gvAAxXGcUvf1NGXWkimbP2MYMVhRlT8pbgJMM2oyrXg2qACyq2-NdxuXccPakT2xI0179SZCHA6GbPtOi49oWSyVsrcWv_VumMSPsP9XeyMRwe4gsnvCIV4AqTNO15R32ULHbHux0Jqujt9MbVw-9GvKIyXTtzhZZgaIOtAWY9QBdSEEjqwX20Vf5z6wD6XLy7GbB4ppdugl9CP1aLDPh_l1W2dltmtFI8MbdYQ" alt="Chaqueta Peluche" class="w-24 h-28 object-cover rounded bg-light-surface shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chaqueta Peluche</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Talla M · Color Marfil</p>
+            <p class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">$160.000</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="updateQty(0, -1)" aria-label="Disminuir cantidad" class="w-8 h-8 rounded border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg">-</button>
+            <span id="qty-0" class="w-6 text-center font-label text-label-lg tabular-nums" data-design-text-token="label-lg">1</span>
+            <button type="button" onclick="updateQty(0, 1)" aria-label="Aumentar cantidad" class="w-8 h-8 rounded border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg">+</button>
+          </div>
+        </article>
+
+        <article class="flex items-center gap-gutter-lg bg-light-surface-container border border-light-outline rounded-md p-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa0IO9IBgh9zeSkuJkqtqzV3FRKfUYBZ_OlWiFnfhMP1h8z7Zjw4vcm4-yKPz18uP3pNYbvZCx_7KirdeU4hCRtatRqsYunPDbWJYQlDsn-OXCl_7wcEdKTXvlw9BLtrv33XKLGXQp_ViMnIYwh6TccVouHjSdb0NsZeiA_K5BPB9t2QuGBR0qgie02bpmZ1Xp2QfJ1fJzwiSigTE8UDN9l_W8H3WEhCsOT7Me8fRnGD4KWpHsgsRSS3KLaA" alt="Hoodie Hombre" class="w-24 h-28 object-cover rounded bg-light-surface shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hoodie Hombre</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Talla L · Gris Pizarra</p>
+            <p class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">$70.000</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="updateQty(1, -1)" aria-label="Disminuir cantidad" class="w-8 h-8 rounded border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg">-</button>
+            <span id="qty-1" class="w-6 text-center font-label text-label-lg tabular-nums" data-design-text-token="label-lg">1</span>
+            <button type="button" onclick="updateQty(1, 1)" aria-label="Aumentar cantidad" class="w-8 h-8 rounded border border-light-outline bg-light-surface text-light-on-surface font-label text-label-lg">+</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Resumen -->
+      <aside class="bg-light-surface-container border border-light-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Resumen de Compra</h2>
+        <div class="flex flex-col gap-gutter-sm border-b border-light-outline pb-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="subtotal-val" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$230.000</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Envío nacional</span>
+            <span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Gratis</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total</span>
+          <span id="total-val" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$230.000</span>
+        </div>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg">Realizar Compra</span>
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="contacto" class="bg-light-surface-container border-t border-light-outline">
+    <div class="max-w-6xl mx-auto px-gutter-xl py-section grid grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Trébol</span>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Calle 1b #52b-29, Bogotá D.C.</p>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">contacto@trebolmoda.co</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Soporte</h4>
+        <a href="#contacto" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Contáctanos</a>
+        <a href="#carrito" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Guía de tallas</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Tienda</h4>
+        <a href="#carrito" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sección Hombre</a>
+        <a href="#carrito" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sección Mujer</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h4 class="font-title text-title-md text-light-on-surface mb-gutter-xs" data-design-text-token="title-md">Compañía</h4>
+        <a href="#contacto" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Sobre nosotros</a>
+        <a href="#contacto" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">Registro</a>
+      </div>
+    </div>
+    <div class="border-t border-light-outline py-gutter-md text-center">
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">© 2025 Trébol Moda. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+    <script src="js/carrito-2.js"></script>
+    <script src="js/store.js"></script>
+
+
+</body></html>

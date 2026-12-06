@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSys M01 — Inicio de Sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos compartidos de NovaSys y específicos de Inicio de Sesión -->
+  <link rel="stylesheet" href="css/novasys-core.css">
+  <link rel="stylesheet" href="css/iniciodesesion.css">
+</head>
+<body data-sede="core">
+  <main class="auth-shell">
+    <section class="auth-card" aria-label="Inicio de sesión NovaSys">
+      <header class="auth-brand">
+        <h1 class="auth-title">NovaSys</h1>
+        <p class="auth-subtitle">Plataforma POS y gestión comercial</p>
+        <div class="auth-sedes">
+          <span class="badge-sede badge-trebol">Trébol · Sede principal</span>
+        </div>
+      </header>
+
+      <form class="auth-form" action="#">
+        <div class="form-field">
+          <label for="auth-usuario" class="form-label">Correo o usuario</label>
+          <input id="auth-usuario" type="text" class="form-control" value="admin@novasys.co" autocomplete="username">
+        </div>
+
+        <div class="form-field">
+          <label for="auth-password" class="form-label">Contraseña</label>
+          <input id="auth-password" type="password" class="form-control" value="NovaSys123" autocomplete="current-password">
+        </div>
+
+        <div class="form-field">
+          <label for="auth-sede" class="form-label">Sede de operación</label>
+          <select id="auth-sede" class="form-control">
+            <option value="1" selected>Sede Trébol (IdSede = 1)</option>
+          </select>
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" checked>
+            <span>Recordar equipo</span>
+          </label>
+          <a href="#recuperar" class="auth-link">¿Olvidaste tu clave?</a>
+        </div>
+
+        <div class="auth-demo" aria-label="Credenciales de demostración">
+          <strong>Cuenta demo</strong>
+          <span>Usuario: admin@novasys.co</span>
+          <span>Contraseña: NovaSys123</span>
+        </div>
+        <button type="submit" class="btn-auth-submit">Ingresar a NovaSys</button>
+      </form>
+
+      <footer class="auth-footer">
+        <span>Control RBAC activo</span>
+        <span>v2.5 Multi-Sede</span>
+      </footer>
+    </section>
+  </main>
+  <script src="js/iniciodesesion.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaSys M04 — Clientes y Cartera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/clientes-cartera.css">
+</head>
+<body data-sede="core">
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menú principal NovaSys">
+      <div class="sidebar-brand">
+        <a href="#inicio" class="brand-mark">
+          <span class="brand-title">NovaSys</span>
+          <span class="brand-subtitle">Gestión Multi-Sede</span>
+        </a>
+        <button id="sidebar-close" class="sidebar-close-btn" type="button" aria-label="Cerrar menú lateral">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Módulos del sistema">
+        <div>
+          <p class="nav-section-label">Operación Comercial</p>
+          <ul class="nav-module-list">
+            <li class="nav-module-item">
+              <a href="terminal-pos.html" class="nav-module-trigger">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                    <path d="M8 20h8M12 18v2"></path>
+                  </svg>
+                  <span>M03 · Punto de Venta</span>
+                </span>
+              </a>
+            </li>
+            <li class="nav-module-item is-active is-expanded">
+              <button type="button" class="nav-module-trigger" aria-expanded="true">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                  <span>M04 · Clientes</span>
+                </span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+              <ul class="nav-submenu">
+                <li><a href="#registro" class="nav-sublink is-current">Directorio (RF13)</a></li>
+                <li><a href="#abono" class="nav-sublink">Abonos Cartera (RF15)</a></li>
+                <li><a href="#listado" class="nav-sublink">Saldos Mayoristas (RF16)</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="nav-section-label">Dirección y Abastecimiento</p>
+          <ul class="nav-module-list">
+            <li class="nav-module-item">
+              <button type="button" class="nav-module-trigger" aria-expanded="false">
+                <span class="nav-module-lead">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  </svg>
+                  <a href="proveedores-compras.html"><span>M07 · Proveedores</span></a>
+                </span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>NovaSys Core v2.5</span>
+        <span>Multi-Sede</span>
+      </div>
+    </aside>
+
+    <div class="app-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle-btn" type="button" aria-label="Abrir menú lateral" aria-controls="sidebar" aria-expanded="false">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12h18M3 6h18M3 18h18"></path>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 class="page-title">Clientes y Cartera Mayorista</h1>
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+              <span>NovaSys</span>
+              <span>/</span>
+              <span>M04 · Clientes</span>
+              <span>/</span>
+              <span>Directorio y Abonos</span>
+            </nav>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sede-switcher">
+            <span class="sede-label">Sede activa:</span>
+            <span class="badge-sede badge-consolidado">Consolidado</span>
+          </div>
+          <div class="user-profile">
+            <span class="user-avatar" aria-hidden="true">CM</span>
+            <div class="user-meta">
+              <span class="user-name">Carlos Mendoza</span>
+              <span class="user-role">Administrador</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="content-grid">
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Clientes Activos</span>
+              <span class="badge-sede badge-consolidado">Consolidado</span>
+            </div>
+            <p class="kpi-value">248</p>
+            <p class="kpi-meta">Clientes registrados en Trébol</p>
+          </article>
+
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Mayoristas</span>
+              <span class="badge-sede badge-trebol">Trébol</span>
+            </div>
+            <p class="kpi-value">34</p>
+            <p class="kpi-meta">Cupo de crédito habilitado</p>
+          </article>
+
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Cartera Pendiente</span>
+              <span class="status-pill status-balance">Por cobrar</span>
+            </div>
+            <p class="kpi-value">$1.530.000</p>
+            <p class="kpi-meta">4 cuentas con saldo activo</p>
+          </article>
+
+          <article class="panel-card col-span-3">
+            <div class="panel-card-header">
+              <span class="kpi-label">Abonos del Mes</span>
+              <span class="status-pill status-clear">Recaudo</span>
+            </div>
+            <p class="kpi-value">$4.120.000</p>
+            <p class="kpi-meta">Aplicados a facturas vigentes</p>
+          </article>
+
+          <section id="registro" class="panel-card col-span-8" aria-label="Registro de cliente">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Registro de Cliente (RF13)</h2>
+              <span class="badge-sede badge-consolidado">Detal / Mayorista</span>
+            </div>
+            <div class="client-form-grid">
+              <div class="form-field">
+                <label for="cli-tipo-doc" class="form-label">Tipo documento</label>
+                <select id="cli-tipo-doc" class="form-control">
+                  <option value="CC" selected>Cédula (CC)</option>
+                  <option value="NIT">NIT Empresarial</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cli-doc" class="form-label">Número de documento</label>
+                <input id="cli-doc" type="text" class="form-control" value="1020458912">
+              </div>
+              <div class="form-field">
+                <label for="cli-nombre" class="form-label">Nombre completo / Razón social</label>
+                <input id="cli-nombre" type="text" class="form-control" value="Valentina Rojas">
+              </div>
+              <div class="form-field">
+                <label for="cli-telefono" class="form-label">Teléfono / WhatsApp</label>
+                <input id="cli-telefono" type="tel" class="form-control" value="312 456 7890">
+              </div>
+              <div class="form-field">
+                <label for="cli-sede" class="form-label">Sede principal</label>
+                <select id="cli-sede" class="form-control">
+                  <option value="1" selected>Trébol (IdSede = 1)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cli-segmento" class="form-label">Segmento</label>
+                <select id="cli-segmento" class="form-control">
+                  <option value="Detal">Detal</option>
+                  <option value="Mayorista" selected>Mayorista</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <button type="button" class="btn-admin">Guardar cliente</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="abono" class="panel-card col-span-4" aria-label="Registrar abono a cartera">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Abono a Cartera (RF15)</h2>
+              <span class="status-pill status-balance">Mayorista</span>
+            </div>
+            <div class="abono-form-grid">
+              <div class="form-field">
+                <label for="abono-cliente" class="form-label">Cliente con saldo</label>
+                <select id="abono-cliente" class="form-control">
+                  <option value="14" selected>Valentina Rojas · Saldo $680.000</option>
+                  <option value="22">Boutique Aura SAS · Saldo $850.000</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="abono-monto" class="form-label">Valor del abono ($)</label>
+                <input id="abono-monto" type="number" class="form-control" value="340000">
+              </div>
+              <div class="form-field">
+                <label for="abono-medio" class="form-label">Medio de pago</label>
+                <select id="abono-medio" class="form-control">
+                  <option value="Bancolombia" selected>Transferencia Bancolombia</option>
+                  <option value="Nequi">Nequi / Daviplata</option>
+                  <option value="Efectivo">Efectivo en caja</option>
+                </select>
+              </div>
+              <button type="button" class="btn-admin">Registrar abono</button>
+            </div>
+          </section>
+
+          <section id="listado" class="panel-card col-span-12" aria-label="Listado de clientes y cartera">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Directorio y Estado de Cartera (RF14 – RF16)</h2>
+              <span class="badge-sede badge-consolidado">Multi-Sede</span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Sede</th>
+                    <th>Segmento</th>
+                    <th>Compras Mes</th>
+                    <th>Saldo Pendiente</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="client-name">Boutique Aura S.A.S.</span>
+                      <span class="client-doc">NIT 901.340.112-8 · 314 890 2211</span>
+                    </td>
+                    <td><span class="badge-sede badge-trebol">Trébol</span></td>
+                    <td>Mayorista</td>
+                    <td class="num-cell">$2.450.000</td>
+                    <td class="num-cell">$850.000</td>
+                    <td><span class="status-pill status-balance">Saldo activo</span></td>
+                    <td><button type="button" class="btn-abono">Abonar</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="client-name">Valentina Rojas</span>
+                      <span class="client-doc">CC 1020458912 · 312 456 7890</span>
+                    </td>
+                    <td><span class="badge-sede badge-trebol">Trébol</span></td>
+                    <td>Mayorista</td>
+                    <td class="num-cell">$1.890.000</td>
+                    <td class="num-cell">$680.000</td>
+                    <td><span class="status-pill status-overdue">Vencido</span></td>
+                    <td><button type="button" class="btn-abono">Abonar</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="client-name">Mateo Restrepo</span>
+                      <span class="client-doc">CC 1037612890 · 300 612 4490</span>
+                    </td>
+                    <td><span class="badge-sede badge-trebol">Trébol</span></td>
+                    <td>Detal</td>
+                    <td class="num-cell">$560.000</td>
+                    <td class="num-cell">$0</td>
+                    <td><span class="status-pill status-clear">Al día</span></td>
+                    <td><span>Sin saldo</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
